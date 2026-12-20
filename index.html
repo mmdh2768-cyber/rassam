@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسّام MMD</title>
+<meta name="theme-color" content="#1a0b3b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12072b;--bg2:#1d0d45;--v:#8b5cf6;--v2:#6d28d9;--v3:#c4b5fd;--pink:#f472b6;
+  --ink:#f5f2ff;--mute:#a89ccc;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,label.b{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr{position:fixed;inset:0;display:none}
+.scr.on{display:flex}
+:focus-visible{outline:2px solid var(--v3);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-torch" viewBox="0 0 24 24"><path d="M7 2h10v4l-3 4v12h-4V10L7 6z"/><path d="M12 13v2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 3.5v17M14.5 3.5v17"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></symbol>
+  <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M8 11h6"/></symbol>
+  <symbol id="i-ctr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-op" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+</svg>
+
+<!-- ===== الرئيسية ===== -->
+<style>
+#home{flex-direction:column;overflow:auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 20px);
+  background:radial-gradient(120% 60% at 85% -10%,#5b2bd6 0%,transparent 60%),radial-gradient(90% 50% at 0% 25%,#3a1590 0%,transparent 60%),linear-gradient(#170937,var(--bg) 70%)}
+.hd{display:flex;align-items:center;gap:12px}
+.hd img{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 20px #6d28d966}
+.hd b{font-size:20px;font-weight:700;display:block;line-height:1.2}
+.hd small{color:var(--mute);font-size:13px}
+.pill{margin-inline-start:auto;font-size:12px;font-weight:700;letter-spacing:.5px;padding:5px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);color:var(--v3)}
+.hero{margin:34px 0 26px}
+.hero h1{margin:0;font-size:clamp(32px,9vw,44px);line-height:1.15;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px 0 0;color:var(--mute);font-size:16px;max-width:34ch}
+.lab{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{position:relative;text-align:start;border-radius:24px;padding:10px 10px 14px;background:var(--glass);border:1.5px solid var(--edge);display:grid;gap:10px;transition:border-color .2s,background .2s,transform .2s}
+.mode:active{transform:scale(.98)}
+.mode.sel{border-color:var(--v);background:linear-gradient(180deg,rgba(139,92,246,.22),rgba(139,92,246,.06));box-shadow:0 10px 30px -10px #8b5cf699}
+.mode svg.art{width:100%;height:auto;display:block;border-radius:16px}
+.mode .t{display:flex;align-items:center;gap:8px;padding-inline:4px;font-weight:700;font-size:17px}
+.mode .t svg{color:var(--v3)}
+.mode p{margin:0;padding-inline:4px;color:var(--mute);font-size:13px;line-height:1.55}
+.chk{position:absolute;top:18px;inset-inline-end:18px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(18,7,43,.35);display:grid;place-items:center}
+.mode.sel .chk{background:var(--v);border-color:#fff}
+.mode.sel .chk::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.cta{margin-top:auto;padding-top:26px;display:grid;gap:10px}
+.btn{min-height:58px;border-radius:18px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn.pri{background:linear-gradient(135deg,#9d6bff,#6d28d9);color:#fff;box-shadow:0 12px 28px -8px #7c3aedaa,inset 0 1px 0 #ffffff33}
+.btn.gh{background:var(--glass);border:1px solid var(--edge);color:var(--v3);min-height:52px;font-size:16px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.ft{text-align:center;color:#6f6496;font-size:12px;margin-top:6px}
+.ft b{color:var(--v3);font-weight:700}
+</style>
+<section id="home" class="scr on">
+  <div class="hd">
+    <img src="icon-192.png" alt="">
+    <div><b>رسّام</b><small>من MMD</small></div>
+    <span class="pill">مجاني بالكامل</span>
+  </div>
+
+  <div class="hero">
+    <h1>ارسم أي شخصية<br><em>بدون ولا غلطة</em></h1>
+    <p>حط الصورة، خليها شفافة فوق الورقة، وامشِ على الخطوط خطوة بخطوة.</p>
+  </div>
+
+  <p class="lab">اختار طريقة الرسم</p>
+  <div class="modes">
+    <button class="mode sel" data-m="cam" aria-label="رسم بالكاميرا">
+      <span class="chk"></span>
+      <svg class="art" viewBox="0 0 200 180">
+        <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1265"/><stop offset="1" stop-color="#1a0a40"/></linearGradient></defs>
+        <rect width="200" height="180" fill="url(#ga)"/>
+        <rect x="34" y="62" width="132" height="104" rx="4" fill="#f4f0ff" transform="skewX(-8) translate(12 0)"/>
+        <path d="M92 132q8-22 20-22t18 22" fill="none" stroke="#c9bdf0" stroke-width="2.5"/><circle cx="111" cy="96" r="11" fill="none" stroke="#c9bdf0" stroke-width="2.5"/>
+        <rect x="96" y="6" width="8" height="40" fill="#5b3fa8"/>
+        <rect x="66" y="40" width="68" height="96" rx="12" fill="#0d0520" stroke="#a78bfa" stroke-width="2"/>
+        <rect x="71" y="47" width="58" height="82" rx="7" fill="#efeaff"/>
+        <circle cx="100" cy="76" r="11" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+        <path d="M82 116q6-20 18-20t18 20" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+        <circle cx="160" cy="28" r="20" fill="#8b5cf6" opacity=".25"/>
+      </svg>
+      <span class="t"><svg class="i"><use href="#i-cam"/></svg>رسم بالكاميرا</span>
+      <p>ثبّت الموبايل فوق الورقة وارسم وعينك عالشاشة</p>
+    </button>
+    <button class="mode" data-m="screen" aria-label="رسم بالشاشة">
+      <span class="chk"></span>
+      <svg class="art" viewBox="0 0 200 180">
+        <defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1265"/><stop offset="1" stop-color="#1a0a40"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d8ccff"/></radialGradient></defs>
+        <rect width="200" height="180" fill="url(#gb)"/>
+        <rect x="58" y="24" width="84" height="136" rx="14" fill="#0d0520" stroke="#a78bfa" stroke-width="2"/>
+        <rect x="64" y="32" width="72" height="120" rx="8" fill="url(#gl)"/>
+        <rect x="40" y="58" width="120" height="96" rx="3" fill="#fff" opacity=".78" transform="rotate(-6 100 106)"/>
+        <circle cx="100" cy="90" r="14" fill="none" stroke="#8b5cf6" stroke-width="2.5" opacity=".7"/>
+        <path d="M76 140q8-26 24-26t24 26" fill="none" stroke="#8b5cf6" stroke-width="2.5" opacity=".7"/>
+        <path d="M138 120l22-22 6 6-22 22-8 2z" fill="#f472b6"/>
+      </svg>
+      <span class="t"><svg class="i"><use href="#i-phone"/></svg>رسم بالشاشة</span>
+      <p>حط ورقة رفيعة فوق الشاشة المضوية وامشِ عالخطوط</p>
+    </button>
+  </div>
+
+  <div class="cta">
+    <label class="btn pri b"><svg class="i"><use href="#i-img"/></svg>اختار صورة وابدأ<input id="file" type="file" accept="image/*"></label>
+    <button id="demo" class="btn gh"><svg class="i"><use href="#i-spark"/></svg>جرّب على صورة تجريبية</button>
+    <div class="ft">تصميم وتطوير <b>MMD</b></div>
+  </div>
+</section>
+
+<!-- ===== شاشة الرسم ===== -->
+<style>
+#draw{background:#000}
+#draw.screen{background:#fff}
+#vid,#cv{position:absolute;inset:0;width:100%;height:100%}
+#vid{object-fit:cover}
+#cv{touch-action:none}
+#msg{position:absolute;left:20px;right:20px;top:40%;text-align:center;font-weight:600;display:none;background:rgba(26,11,59,.92);border:1px solid var(--edge);padding:18px;border-radius:20px}
+.gl{background:rgba(22,9,52,.78);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+#tb{position:absolute;top:0;inset-inline:0;display:flex;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
+#tb .sp{flex:1}
+.rb{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.rb.on{background:var(--v)!important;border-color:transparent}
+#sheet{position:absolute;bottom:0;inset-inline:0;margin:0 10px calc(env(safe-area-inset-bottom) + 10px);border-radius:26px;padding:14px 14px 12px;display:grid;gap:12px;transition:transform .25s}
+#sheet.min{transform:translateY(calc(100% - 46px))}
+.grab{justify-self:center;width:56px;height:20px;margin:-8px 0 -6px;display:grid;place-items:center}
+.grab::before{content:"";width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.3)}
+.sl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#ddd3ff}
+.sl svg{color:var(--v3)}
+.sl span{white-space:nowrap}
+.sl output{min-width:40px;text-align:center;font-size:12px;color:#fff;background:rgba(139,92,246,.3);border-radius:8px;padding:2px 6px}
+.sl.hide{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(to left,var(--v) var(--p,50%),rgba(255,255,255,.15) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 2px 10px #0006,0 0 0 4px #8b5cf655}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.15)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--v)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tools .tl{display:grid;justify-items:center;gap:4px;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.05);color:#e9e3ff;font-size:12px;font-weight:600;transition:background .15s}
+.tools .tl:active{background:rgba(255,255,255,.12)}
+.tools .tl.on{background:linear-gradient(135deg,#9d6bff,#6d28d9);color:#fff}
+#lock{position:absolute;inset:0;display:none;z-index:9}
+#lock.on{display:block}
+#unl{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 22px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:0 20px 0 8px;height:56px;border-radius:99px;color:#fff;font-weight:600;font-size:14px}
+#unl .rg{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--v) var(--a,0deg),rgba(255,255,255,.12) 0)}
+#unl .rg i{width:32px;height:32px;border-radius:50%;background:#1a0b3b;display:grid;place-items:center}
+#toast{position:absolute;top:calc(env(safe-area-inset-top) + 74px);left:50%;transform:translate(-50%,-10px);opacity:0;transition:.25s;padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section id="draw" class="scr">
+  <video id="vid" playsinline muted autoplay></video>
+  <canvas id="cv"></canvas>
+  <div id="msg"></div>
+  <div id="toast" class="gl"></div>
+
+  <div id="tb">
+    <button id="back" class="rb gl" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
+    <span class="sp"></span>
+    <button id="torch" class="rb gl" aria-label="الفلاش"><svg class="i"><use href="#i-torch"/></svg></button>
+    <button id="lockB" class="rb gl" aria-label="قفل اللمس"><svg class="i"><use href="#i-lock"/></svg></button>
+  </div>
+
+  <div id="sheet" class="gl">
+    <button class="grab" id="grab" aria-label="إخفاء الأدوات"></button>
+    <div class="sl"><svg class="i"><use href="#i-op"/></svg><span>الشفافية</span><input id="op" type="range" min="5" max="100" value="45"><output id="opV"></output></div>
+    <div id="strS" class="sl hide"><svg class="i"><use href="#i-pen"/></svg><span>كثافة الخطوط</span><input id="str" type="range" min="15" max="160" value="60"><output id="strV"></output></div>
+    <div id="gS" class="sl hide"><svg class="i"><use href="#i-grid"/></svg><span>عدد المربعات</span><input id="gn" type="range" min="2" max="12" value="4"><output id="gV"></output></div>
+    <div class="tools">
+      <button id="line" class="tl"><svg class="i"><use href="#i-pen"/></svg>خطوط فقط</button>
+      <button id="grid" class="tl"><svg class="i"><use href="#i-grid"/></svg>شبكة</button>
+      <button id="flip" class="tl"><svg class="i"><use href="#i-flip"/></svg>قلب</button>
+      <button id="rot" class="tl"><svg class="i"><use href="#i-rot"/></svg>تدوير</button>
+      <button id="zi" class="tl"><svg class="i"><use href="#i-zin"/></svg>تكبير</button>
+      <button id="zo" class="tl"><svg class="i"><use href="#i-zout"/></svg>تصغير</button>
+      <button id="ctr" class="tl"><svg class="i"><use href="#i-ctr"/></svg>توسيط</button>
+      <label class="tl b"><svg class="i"><use href="#i-img"/></svg>صورة جديدة<input id="file2" type="file" accept="image/*" hidden></label>
+    </div>
+  </div>
+
+  <div id="lock"><button id="unl" class="gl"><span class="rg"><i><svg class="i" style="width:18px;height:18px"><use href="#i-lock"/></svg></i></span>اضغط مطوّل لفتح القفل</button></div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),ctx=cv.getContext('2d'),vid=$('vid'),draw=$('draw');
+const KEY='mmd-draw';
+let S={mode:'cam',op:.45,str:60,line:false,grid:false,gn:4,z:1,x:0,y:0,rot:0,flip:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{const {z,x,y,rot,flip,...k}=S;localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}};
+let img=null,lineCv=null,stream=null,torchOn=false,wl=null,tt;
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+
+const sample=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" width="600" height="760"><g stroke="#1a0b3b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M225 300q75-10 52-95" fill="none" stroke-width="20"/><path d="M225 300q75-10 52-95" fill="none" stroke="#fff" stroke-width="8"/><ellipse cx="150" cy="275" rx="85" ry="82"/><ellipse cx="150" cy="290" rx="45" ry="50"/><path d="M75 110 92 30 140 72Z M225 110 208 30 160 72Z"/><circle cx="150" cy="150" r="88"/><ellipse cx="117" cy="148" rx="11" ry="16" fill="#1a0b3b"/><ellipse cx="183" cy="148" rx="11" ry="16" fill="#1a0b3b"/><path d="M141 173h18l-9 10Z" fill="#1a0b3b" stroke-width="4"/><path d="M150 183q-10 14-24 6M150 183q10 14 24 6M70 160l38 6M70 182l38-4M230 160l-38 6M230 182l-38-4" fill="none" stroke-width="4"/><ellipse cx="110" cy="350" rx="26" ry="16"/><ellipse cx="190" cy="350" rx="26" ry="16"/></g></svg>`;
+
+/* اختيار الوضع */
+document.querySelectorAll('.mode').forEach(b=>{b.classList.toggle('sel',b.dataset.m===S.mode);b.onclick=()=>{S.mode=b.dataset.m;save();document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('sel',x===b))}});
+
+function setImg(src,cb){const im=new Image();im.onload=()=>{img=im;lineCv=null;S.z=1;S.x=S.y=0;S.rot=0;S.flip=false;if(S.line)makeLine();cb()};im.src=src}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)setImg(URL.createObjectURL(f),openDraw);e.target.value=''};
+$('file2').onchange=e=>{const f=e.target.files[0];if(f)setImg(URL.createObjectURL(f),paint);e.target.value=''};
+$('demo').onclick=()=>setImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sample),openDraw);
+
+/* فتح شاشة الرسم */
+async function openDraw(){
+  $('home').classList.remove('on');draw.classList.add('on');
+  draw.classList.toggle('screen',S.mode==='screen');
+  $('torch').style.display='none';$('msg').style.display='none';vid.style.display='none';
+  try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+  if(S.mode==='cam')await startCam();
+  else{try{await document.documentElement.requestFullscreen?.()}catch(e){}toast('ارفع إضاءة الشاشة للآخر')}
+  ui();
+}
+async function startCam(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    vid.srcObject=stream;vid.style.display='block';
+    const t=stream.getVideoTracks()[0],cap=t.getCapabilities?.()||{};
+    if(cap.torch)$('torch').style.display='';
+  }catch(e){
+    const m=$('msg');m.style.display='block';
+    m.textContent='ما قدرنا نفتح الكاميرا. اسمح للتطبيق باستعمال الكاميرا من إعدادات المتصفح، أو ارجع واختار «رسم بالشاشة».';
+  }
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null;torchOn=false;$('torch').classList.remove('on')}
+$('back').onclick=()=>{stopCam();try{wl?.release()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}draw.classList.remove('on');$('home').classList.add('on')};
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&draw.classList.contains('on')){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}});
+
+/* الفلاش */
+$('torch').onclick=async()=>{const t=stream?.getVideoTracks()[0];if(!t)return;torchOn=!torchOn;try{await t.applyConstraints({advanced:[{torch:torchOn}]})}catch(e){torchOn=false}$('torch').classList.toggle('on',torchOn)};
+
+/* تحويل الصورة لخطوط */
+function makeLine(){
+  if(!img)return;
+  const k=Math.min(1,1100/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const p=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h),b=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)g[i]=p[i*4]*.3+p[i*4+1]*.59+p[i*4+2]*.11;
+  for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){const i=y*w+xx;b[i]=(g[i]*4+g[i-1]+g[i+1]+g[i-w]+g[i+w])/8}
+  const o=x.createImageData(w,h),q=o.data,t=180-S.str;
+  for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){const i=y*w+xx;
+    const gx=-b[i-w-1]-2*b[i-1]-b[i+w-1]+b[i-w+1]+2*b[i+1]+b[i+w+1];
+    const gy=-b[i-w-1]-2*b[i-w]-b[i-w+1]+b[i+w-1]+2*b[i+w]+b[i+w+1];
+    const m=Math.sqrt(gx*gx+gy*gy);
+    if(m>t){q[i*4]=20;q[i*4+1]=10;q[i*4+2]=45;q[i*4+3]=Math.min(255,(m-t)*4+120)}}
+  x.putImageData(o,0,0);lineCv=c;
+}
+
+/* الرسم عالشاشة */
+function paint(){
+  const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);
+  const src=S.line?lineCv:img;if(!src)return;
+  const iw=src.width,ih=src.height,base=Math.min(w/iw,h/ih)*.85,dw=iw*base,dh=ih*base;
+  ctx.save();ctx.translate(w/2+S.x,h/2+S.y);ctx.rotate(S.rot*Math.PI/180);ctx.scale(S.flip?-S.z:S.z,S.z);
+  ctx.globalAlpha=S.op;ctx.drawImage(src,-dw/2,-dh/2,dw,dh);
+  if(S.grid){
+    ctx.globalAlpha=.9;ctx.strokeStyle='#8b5cf6';ctx.lineWidth=2.5/S.z;
+    const cell=dw/S.gn,rows=Math.ceil(dh/cell);ctx.beginPath();
+    for(let i=0;i<=S.gn;i++){const X=-dw/2+i*cell;ctx.moveTo(X,-dh/2);ctx.lineTo(X,-dh/2+rows*cell)}
+    for(let j=0;j<=rows;j++){const Y=-dh/2+j*cell;ctx.moveTo(-dw/2,Y);ctx.lineTo(dw/2,Y)}
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+function ui(){
+  $('op').value=Math.round(S.op*100);$('str').value=S.str;$('gn').value=S.gn;
+  $('opV').textContent=Math.round(S.op*100)+'%';$('strV').textContent=S.str;$('gV').textContent=S.gn;
+  ['op','str','gn'].forEach(i=>fill($(i)));
+  $('line').classList.toggle('on',S.line);$('grid').classList.toggle('on',S.grid);
+  $('strS').classList.toggle('hide',!S.line);$('gS').classList.toggle('hide',!S.grid);
+  paint();
+}
+
+$('op').oninput=e=>{S.op=e.target.value/100;save();$('opV').textContent=e.target.value+'%';fill(e.target);paint()};
+let st;$('str').oninput=e=>{S.str=+e.target.value;save();$('strV').textContent=S.str;fill(e.target);clearTimeout(st);st=setTimeout(()=>{makeLine();paint()},120)};
+$('gn').oninput=e=>{S.gn=+e.target.value;save();$('gV').textContent=S.gn;fill(e.target);paint()};
+$('line').onclick=()=>{S.line=!S.line;if(S.line&&!lineCv)makeLine();save();ui()};
+$('grid').onclick=()=>{S.grid=!S.grid;save();ui();if(S.grid)toast('ارسم نفس المربعات عالورقة بقلم خفيف')};
+$('zi').onclick=()=>{S.z=Math.min(8,S.z*1.15);paint()};
+$('zo').onclick=()=>{S.z=Math.max(.2,S.z/1.15);paint()};
+$('rot').onclick=()=>{S.rot=(S.rot+90)%360;paint()};
+$('flip').onclick=()=>{S.flip=!S.flip;paint()};
+$('ctr').onclick=()=>{S.z=1;S.x=S.y=0;S.rot=0;paint()};
+$('grab').onclick=()=>$('sheet').classList.toggle('min');
+
+/* القفل */
+$('lockB').onclick=()=>{$('lock').classList.add('on');$('sheet').classList.add('min');toast('الشاشة مقفولة — ارسم براحتك')};
+let ht,raf;const u=$('unl'),rg=u.querySelector('.rg');
+u.onpointerdown=e=>{e.preventDefault();const t0=performance.now();
+  const step=n=>{const a=Math.min(1,(n-t0)/1100);rg.style.setProperty('--a',a*360+'deg');if(a<1)raf=requestAnimationFrame(step);else{$('lock').classList.remove('on');$('sheet').classList.remove('min');rg.style.setProperty('--a','0deg')}};
+  raf=requestAnimationFrame(step)};
+for(const ev of['pointerup','pointerleave','pointercancel'])u.addEventListener(ev,()=>{cancelAnimationFrame(raf);rg.style.setProperty('--a','0deg')});
+
+/* سحب وتكبير بالأصابع */
+const pts=new Map();let pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const pr=pts.get(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){S.x+=e.clientX-pr.x;S.y+=e.clientY-pr.y}
+  else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)S.z=Math.min(8,Math.max(.2,S.z*d/pinch));pinch=d}
+  paint();
+});
+for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0});
+cv.addEventListener('wheel',e=>{e.preventDefault();S.z=Math.min(8,Math.max(.2,S.z*(e.deltaY<0?1.1:.9)));paint()},{passive:false});
+new ResizeObserver(paint).observe(cv);
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
